@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentMaster - نظام إدارة تأجير المعدات والأدوات</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+    header p {
+      max-width: 680px;
+      margin: 0 auto 1.75rem;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.09); }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+      color: var(--primary);
+      border-right: 4px solid var(--primary);
+      padding-right: 0.75rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 3rem;
+    }
+    .tech-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 3rem;
+    }
+    .steps ol {
+      padding-right: 1.5rem;
+      color: #e2e8f0;
+    }
+    .steps li { margin-bottom: 0.75rem; }
+    code {
+      background: #0f172a;
+      color: var(--primary);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.9rem;
+      direction: ltr;
+      display: inline-block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">JavaFX + Oracle Database Desktop Application</span>
+    <h1>RentMaster</h1>
+    <p>نظام متكامل لإدارة تأجير المعدات والأدوات بواجهة عربية احترافية (RTL)، يدعم إدارة العقود، العملاء، المخزون، الفواتير، المرتجعات، الصيانة، والتقارير المالية.</p>
+    <div class="cta-group">
+      <a href="#setup" class="btn btn-primary">طريقة التشغيل والإعداد</a>
+      <a href="#modules" class="btn btn-outline">استعراض الوحدات</a>
+      <a href="database/RentMaster_Oracle.sql" class="btn btn-outline">ملف قاعدة البيانات SQL</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2>التقنيات المستخدمة (Tech Stack)</h2>
+      <div class="tech-stack">
+        <span class="tech-pill">Java (JDK 8)</span>
+        <span class="tech-pill">JavaFX (Custom CSS RTL UI)</span>
+        <span class="tech-pill">Oracle Database (JDBC / ojdbc8)</span>
+        <span class="tech-pill">NetBeans IDE 8.2 (Ant Build)</span>
+        <span class="tech-pill">SQL Views, Triggers &amp; Sequences</span>
+      </div>
+    </section>
+
+    <section id="modules">
+      <h2>وحدات النظام الرئيسية (Modules)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>📊 لوحة التحكم (Dashboard)</h3>
+          <p>عرض فوري لإحصائيات المعدات المتاحة، العقود النشطة، المتأخرات، المعدات تحت الصيانة، والمستحقات المالية.</p>
+        </div>
+        <div class="card">
+          <h3>🛠️ إدارة المعدات (Equipment)</h3>
+          <p>تسجيل المعدات والأدوات وتصنيفها، ومتابعة حالتها (متاحة، مؤجرة، صيانة) وأسعار التأجير اليومية.</p>
+        </div>
+        <div class="card">
+          <h3>👥 إدارة العملاء (Customers)</h3>
+          <p>قاعدة بيانات متكاملة للعملاء وبيانات التواصل وسجل التعاملات والعقود السابقة.</p>
+        </div>
+        <div class="card">
+          <h3>📝 عقود التأجير (Contracts)</h3>
+          <p>إنشاء عقود تأجير متعددة البنود، حساب المدد والتكلفة تلقائياً، وطباعة العقود مباشرة.</p>
+        </div>
+        <div class="card">
+          <h3>🔄 المرتجعات (Returns)</h3>
+          <p>استلام المعدات المؤجرة، فحص حالتها عند الإرجاع، واحتساب أي غرامات تأخير أو تلفيات.</p>
+        </div>
+        <div class="card">
+          <h3>🧾 الفواتير والمدفوعات (Invoices)</h3>
+          <p>إصدار الفواتير ومتابعة الدفعات المسددة والأرصدة المتبقية لكل عقد مع إمكانية الطباعة.</p>
+        </div>
+        <div class="card">
+          <h3>🔧 الصيانة (Maintenance)</h3>
+          <p>جدولة أعمال الصيانة الدورية والطارئة للمعدات وتسجيل تكاليف الإصلاح وحالة الجاهزية.</p>
+        </div>
+        <div class="card">
+          <h3>📈 التقارير والصلاحيات (Reports &amp; Users)</h3>
+          <p>تقارير تفصيلية للإيرادات وحركة المعدات، مع نظام صلاحيات متعدد الأدوار للمستخدمين.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>خطوات التثبيت والتشغيل</h2>
+      <div class="steps">
+        <ol>
+          <li><strong>تجهيز قاعدة البيانات:</strong> افتح ملف <code>database/RentMaster_Oracle.sql</code> داخل <strong>Oracle SQL Developer</strong> واتصل بمستخدم <code>SYSTEM</code> على <code>XEPDB1</code> ثم اضغط <code>F5</code> لإنشاء المستخدم <code>RENTMASTER</code> والجداول والبيانات التجريبية.</li>
+          <li><strong>إضافة مكتبة الاتصال:</strong> انسخ ملف <code>ojdbc8.jar</code> داخل مجلد <code>lib/</code> في المشروع.</li>
+          <li><strong>فتح المشروع في NetBeans:</strong> من قائمة <code>File &gt; Open Project</code> اختر مجلد <code>RentMaster</code>.</li>
+          <li><strong>البناء والتشغيل:</strong> اضغط كليك يمين على المشروع واختر <code>Clean and Build</code> ثم <code>Run</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>بيانات الدخول التجريبية</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>الدور الوظيفي</th>
+            <th>اسم المستخدم</th>
+            <th>كلمة المرور</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مدير النظام (Admin)</td>
+            <td><code>admin</code></td>
+            <td><code>admin123</code></td>
+          </tr>
+          <tr>
+            <td>مدير تشغيل</td>
+            <td><code>manager2</code></td>
+            <td><code>1234</code></td>
+          </tr>
+          <tr>
+            <td>محاسب</td>
+            <td><code>accountant1</code></td>
+            <td><code>1234</code></td>
+          </tr>
+          <tr>
+            <td>موظف تأجير</td>
+            <td><code>employee1</code> .. <code>employee3</code></td>
+            <td><code>1234</code></td>
+          </tr>
+          <tr>
+            <td>فني صيانة</td>
+            <td><code>tech1</code> .. <code>tech2</code></td>
+            <td><code>1234</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    RentMaster &copy; 2026 — نظام إدارة تأجير المعدات والأدوات (JavaFX &amp; Oracle)
+  </footer>
+
+</body>
+</html>
