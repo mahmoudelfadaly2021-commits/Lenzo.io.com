@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentMaster - المستخدمين والصلاحيات</title>
+  <style>
+/* RentMaster Web Edition - مطابق لتصميم JavaFX الأصلي */
+:root {
+  --bg: #eef2f7;
+  --sidebar: #f6f0e2;
+  --sidebar-hover: #e9e0cb;
+  --card: #fbf6ea;
+  --white-card: rgba(255, 255, 255, 0.88);
+  --primary: #2f5bea;
+  --primary-hover: #2549c7;
+  --save: #4a9fe8;
+  --save-hover: #3a8bd3;
+  --text: #1f2937;
+  --muted: #64748b;
+  --border: #e5dcc6;
+  --danger: #e05252;
+  --danger-bg: #f8d7de;
+  --danger-text: #9f1239;
+  --success: #15803d;
+  --warn: #c2410c;
+  --gold-bar: #fde68a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 290px;
+  min-width: 290px;
+  background-color: var(--sidebar);
+  padding: 22px 16px 18px 16px;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.logout-btn {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border: none;
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+.logout-btn:hover { background-color: #f4b9c6; }
+
+.user-chip {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  text-align: right;
+  background: transparent;
+  color: var(--text);
+  font-size: 14.5px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s;
+  font-weight: 500;
+}
+.nav-btn:hover { background-color: var(--sidebar-hover); }
+.nav-btn.active {
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(47, 91, 234, 0.35);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #94a3b8;
+  font-size: 11.5px;
+  padding-top: 10px;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 22px 24px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: calc(100vw - 290px);
+}
+
+/* Top Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background-color: var(--card);
+  border-radius: 18px;
+  padding: 16px 20px;
+  min-height: 102px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.stat-title { color: var(--muted); font-size: 13.5px; }
+.stat-value { color: var(--text); font-size: 28px; font-weight: bold; }
+.stat-value.warn { color: #b91c1c; }
+.stat-value.money { font-size: 21px; }
+
+/* Page Header & Sections */
+.page-title { font-size: 24px; font-weight: bold; color: var(--text); }
+.page-sub { color: var(--muted); font-size: 14px; }
+.section-title { font-size: 18px; font-weight: bold; color: var(--text); margin-top: 4px; }
+
+/* Cards & Forms */
+.form-card {
+  background-color: var(--white-card);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+}
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 18px;
+}
+.col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: span 3; }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { color: #334155; font-size: 13.5px; font-weight: 600; }
+
+input[type="text"], input[type="number"], input[type="date"], input[type="password"], select, textarea {
+  background-color: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+input[readonly] { background-color: #eef2f7; color: #1e3a8a; font-weight: bold; }
+
+/* Buttons */
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.18s, transform 0.1s;
+}
+.btn:active { transform: scale(0.99); }
+.primary-btn { background-color: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(47,91,234,0.3); }
+.primary-btn:hover { background-color: var(--primary-hover); }
+.save-btn { background-color: var(--save); color: #fff; font-size: 15px; flex: 1; }
+.save-btn:hover { background-color: var(--save-hover); }
+.secondary-btn { background-color: #e8edf5; color: var(--text); }
+.secondary-btn:hover { background-color: #dbe3ef; }
+
+.tbl-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  margin-left: 4px;
+}
+.btn-edit { background-color: #3b82f6; }
+.btn-edit:hover { background-color: #2563eb; }
+.btn-delete { background-color: #e05252; }
+.btn-delete:hover { background-color: #c53030; }
+.btn-ok { background-color: #16a34a; }
+.btn-ok:hover { background-color: #15803d; }
+.btn-gray { background-color: #64748b; }
+.btn-gray:hover { background-color: #475569; }
+
+/* Tables */
+.table-wrap {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+th {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-weight: bold;
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 13.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.report-table th {
+  background-color: #334a73;
+  color: #fff;
+}
+td {
+  padding: 10px 10px;
+  text-align: center;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13.5px;
+}
+tr:nth-child(even) td { background-color: #fbfcfe; }
+tr:hover td { background-color: #eef4ff; }
+
+/* Badges */
+.badge-green { color: #15803d; font-weight: bold; }
+.badge-orange { color: #c2410c; font-weight: bold; }
+.badge-red { color: #b91c1c; font-weight: bold; }
+.badge-gray { color: #475569; font-weight: bold; }
+
+/* Info & Totals Bars */
+.info-box {
+  background-color: #e8eefc;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #1e3a8a;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.totals-bar {
+  background-color: var(--gold-bar);
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-weight: bold;
+  color: #78350f;
+  font-size: 14px;
+}
+.hint { color: var(--muted); font-size: 12.5px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; padding-bottom: 0; }
+.tab-btn {
+  background-color: #e9e0cb;
+  border: none;
+  border-radius: 12px 12px 0 0;
+  padding: 9px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+.tab-btn.active {
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: bold;
+}
+.tab-panel { display: none; flex-direction: column; gap: 14px; }
+.tab-panel.active { display: flex; }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.toolbar input { max-width: 340px; }
+.toolbar select { max-width: 210px; }
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background: #1e293b;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  font-size: 14px;
+  z-index: 9999;
+  display: none;
+}
+
+@media (max-width: 980px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .main-content { max-width: 100%; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+  .col-span-2, .col-span-3 { grid-column: span 1; }
+}
+
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="brand">إدارة التأجير</a>
+      <a href="index.html" onclick="showToast('تم تسجيل الخروج — أهلاً بك مجدداً في RentMaster'); return false;" class="logout-btn">تسجيل الخروج</a>
+    </div>
+    <div class="user-chip">👤 مدير النظام &nbsp;•&nbsp; مدير النظام (Admin)</div>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-btn">1. الرئيسية (لوحة التحكم)</a>
+<a href="2_users_index.html" class="nav-btn active">2. المستخدمين و الصلاحيات</a>
+<a href="3_customers_index.html" class="nav-btn">3. إدارة العملاء</a>
+<a href="4_equipment_index.html" class="nav-btn">4. المعدات و الادوات</a>
+<a href="5_contracts_index.html" class="nav-btn">5. عقود التأجير</a>
+<a href="6_returns_index.html" class="nav-btn">6. إرجاع وفحص المعدات</a>
+<a href="7_maintenance_index.html" class="nav-btn">7. صيانة وإصلاح المعدات</a>
+<a href="8_invoices_index.html" class="nav-btn">8. الفواتير و التحصيل المالي</a>
+<a href="9_reports_index.html" class="nav-btn">9. التقارير والتحليلات</a>
+    </nav>
+    <div class="sidebar-footer">RentMaster v2.0 — JavaFX &amp; Web Edition</div>
+  </aside>
+
+  <main class="main-content">
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-title">المعدات المتاحة</div>
+        <div class="stat-value">10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">العقود النشطة</div>
+        <div class="stat-value">4</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">المعدات المتأخرة</div>
+        <div class="stat-value warn">3</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">معدات في الصيانة</div>
+        <div class="stat-value">1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">مستحقات على العملاء (ج.م)</div>
+        <div class="stat-value money">26,500</div>
+      </div>
+    </section>
+
+    
+<h1 class="page-title">إدارة المستخدمين والصلاحيات</h1>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab(this, 'tab-users')">المستخدمون</button>
+  <button class="tab-btn" onclick="switchTab(this, 'tab-perms')">مصفوفة الصلاحيات</button>
+  <button class="tab-btn" onclick="switchTab(this, 'tab-settings')">إعدادات النظام</button>
+</div>
+
+<div id="tab-users" class="tab-panel active">
+  <div class="form-card">
+    <h2 class="section-title">إضافة / تعديل مستخدم</h2>
+    <div class="form-grid-2">
+      <div class="form-field"><label class="field-label">اسم المستخدم (بالإنجليزي)</label><input type="text" id="u-name" placeholder="مثال: ahmed_ali" /></div>
+      <div class="form-field"><label class="field-label">الاسم بالكامل</label><input type="text" id="u-full" placeholder="أدخل الاسم الرباعي..." /></div>
+      <div class="form-field"><label class="field-label">كلمة المرور</label><input type="password" id="u-pass" placeholder="أدخل كلمة المرور..." /></div>
+      <div class="form-field"><label class="field-label">نوع الحساب</label>
+        <select id="u-role">
+          <option value="مدير النظام">مدير النظام (ADMIN)</option>
+          <option value="مدير">مدير (MANAGER)</option>
+          <option value="محاسب">محاسب (ACCOUNTANT)</option>
+          <option value="موظف" selected>موظف (EMPLOYEE)</option>
+          <option value="فني">فني (TECHNICIAN)</option>
+        </select>
+      </div>
+      <div class="form-field"><label class="field-label">رقم الهاتف</label><input type="text" id="u-phone" placeholder="010xxxxxxxx" /></div>
+      <div class="form-field"><label class="field-label">حالة الحساب</label>
+        <select id="u-active"><option value="فعال">فعال (Active)</option><option value="موقوف">موقوف</option></select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn save-btn" onclick="addUser()">حفظ المستخدم</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="user-search" onkeyup="filterTable('user-search','users-table')" placeholder="بحث عن اسم مستخدم أو دور..." />
+  </div>
+
+  <div class="table-wrap">
+    <table id="users-table">
+      <thead>
+        <tr>
+          <th>كود</th>
+          <th>اسم المستخدم</th>
+          <th>الاسم بالكامل</th>
+          <th>نوع المستخدم</th>
+          <th>الهاتف</th>
+          <th>الحالة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>admin</td><td>مدير النظام</td><td>مدير النظام</td><td>01000000001</td><td class="badge-green">فعال</td><td><button class="tbl-btn btn-edit" onclick="showToast('وضع التعديل: admin')">تعديل</button></td></tr>
+        <tr><td>2</td><td>manager2</td><td>محمود عبد الغني أحمد</td><td>مدير</td><td>01000000002</td><td class="badge-green">فعال</td><td><button class="tbl-btn btn-edit" onclick="showToast('وضع التعديل: manager2')">تعديل</button><button class="tbl-btn btn-delete" onclick="deleteRow(this,'manager2')">حذف</button></td></tr>
+        <tr><td>3</td><td>employee1</td><td>أحمد سمير حسن</td><td>موظف</td><td>01000000003</td><td class="badge-green">فعال</td><td><button class="tbl-btn btn-edit" onclick="showToast('وضع التعديل: employee1')">تعديل</button><button class="tbl-btn btn-delete" onclick="deleteRow(this,'employee1')">حذف</button></td></tr>
+        <tr><td>6</td><td>tech1</td><td>سعيد عبد الله مصطفى</td><td>فني</td><td>01000000006</td><td class="badge-green">فعال</td><td><button class="tbl-btn btn-edit" onclick="showToast('وضع التعديل: tech1')">تعديل</button><button class="tbl-btn btn-delete" onclick="deleteRow(this,'tech1')">حذف</button></td></tr>
+        <tr><td>8</td><td>accountant1</td><td>هبة محمد السيد</td><td>محاسب</td><td>01000000008</td><td class="badge-green">فعال</td><td><button class="tbl-btn btn-edit" onclick="showToast('وضع التعديل: accountant1')">تعديل</button><button class="tbl-btn btn-delete" onclick="deleteRow(this,'accountant1')">حذف</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tab-perms" class="tab-panel">
+  <div class="form-card">
+    <p class="hint">حدد الشاشات المسموح لكل نوع مستخدم بفتحها. مدير النظام له كل الصلاحيات دائماً.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>الشاشة / الوحدة</th><th>مدير النظام</th><th>مدير</th><th>محاسب</th><th>موظف</th><th>فني</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>الرئيسية</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td></tr>
+          <tr><td>المستخدمين والصلاحيات</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td></tr>
+          <tr><td>إدارة العملاء</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td></tr>
+          <tr><td>المعدات والأدوات</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td></tr>
+          <tr><td>عقود التأجير</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td></tr>
+          <tr><td>إرجاع وفحص المعدات</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td></tr>
+          <tr><td>صيانة وإصلاح المعدات</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td></tr>
+          <tr><td>الفواتير والتحصيل المالي</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td></tr>
+          <tr><td>التقارير</td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="btn save-btn" onclick="showToast('تم حفظ مصفوفة الصلاحيات بنجاح ✔')">حفظ الصلاحيات</button>
+  </div>
+</div>
+
+<div id="tab-settings" class="tab-panel">
+  <div class="form-card">
+    <div class="form-grid-2">
+      <div class="form-field"><label class="field-label">اسم الشركة (يظهر في المطبوعات)</label><input type="text" value="شركة رنت ماستر لتأجير المعدات" /></div>
+      <div class="form-field"><label class="field-label">هاتف الشركة</label><input type="text" value="0225550000" /></div>
+      <div class="form-field"><label class="field-label">العنوان</label><input type="text" value="القاهرة - مدينة نصر" /></div>
+      <div class="form-field"><label class="field-label">معامل غرامة التأخير (× قيمة الإيجار اليومي)</label><input type="number" step="0.1" value="1.5" /></div>
+    </div>
+    <p class="hint">مثال: لو المعامل 1.5 والإيجار اليومي 1000 ج.م، تكون غرامة كل يوم تأخير 1500 ج.م.</p>
+    <button class="btn save-btn" onclick="showToast('تم حفظ إعدادات النظام بنجاح ✔')">حفظ الإعدادات</button>
+  </div>
+</div>
+
+  </main>
+
+  <script>
+// RentMaster Interactive Helper for GitHub Pages
+function showToast(msg) {
+  let t = document.getElementById('rm-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'rm-toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+}
+
+function filterTable(inputId, tableId, selectId) {
+  const q = (document.getElementById(inputId)?.value || '').trim().toLowerCase();
+  const st = selectId ? (document.getElementById(selectId)?.value || '') : '';
+  const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+  rows.forEach(tr => {
+    const text = tr.textContent.toLowerCase();
+    const rowSt = tr.getAttribute('data-status') || '';
+    const matchText = !q || text.includes(q);
+    const matchStatus = !st || rowSt === st;
+    tr.style.display = (matchText && matchStatus) ? '' : 'none';
+  });
+}
+
+function deleteRow(btn, label) {
+  if (confirm('هل أنت متأكد من حذف: ' + label + '؟')) {
+    const tr = btn.closest('tr');
+    if (tr) tr.remove();
+    showToast('تم الحذف بنجاح ✔');
+  }
+}
+
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+  </script>
+  <script>
+function addUser() {
+  const u = document.getElementById('u-name').value.trim();
+  const f = document.getElementById('u-full').value.trim();
+  const r = document.getElementById('u-role').value;
+  const p = document.getElementById('u-phone').value.trim();
+  const st = document.getElementById('u-active').value;
+  if (!u || !f) { showToast('أدخل اسم المستخدم والاسم بالكامل'); return; }
+  const tbody = document.querySelector('#users-table tbody');
+  const id = tbody.rows.length + 4;
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${id}</td><td>${u}</td><td>${f}</td><td>${r}</td><td>${p}</td><td class="${st==='فعال'?'badge-green':'badge-red'}">${st}</td><td><button class="tbl-btn btn-delete" onclick="deleteRow(this,'${u}')">حذف</button></td>`;
+  tbody.prepend(tr);
+  document.getElementById('u-name').value = '';
+  document.getElementById('u-full').value = '';
+  showToast('تم إضافة المستخدم بنجاح ✔');
+}
+</script>
+</body>
+</html>
